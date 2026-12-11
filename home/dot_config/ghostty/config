@@ -14,4 +14,4 @@ clipboard-trim-trailing-spaces = true
 
 # Cores: o Noctalia regrava themes/noctalia a cada `theme`; numa máquina nova, o chezmoi cria um com o Nord.
 theme = noctalia
-background-opacity = 0.8
+background-opacity = 0.95
