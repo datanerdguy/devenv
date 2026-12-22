@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- fzf-lua, com prévia.
     local fzf = require("fzf-lua")
     local function map(keys, fn, desc)
-      vim.keymap.set("n", keys, fn, { buffer = ev.buf, desc = desc })
+      vim.keymap.set("n", keys, fn, { buf = ev.buf, desc = desc })
     end
     local function toggle_hints()
       vim.lsp.inlay_hint.enable(

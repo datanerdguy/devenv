@@ -27,6 +27,11 @@ o.smartindent = true
 o.breakindent = true
 o.virtualedit = "block"
 o.clipboard = "unnamedplus"
+-- O texto copiado (y) acende por um instante, na cor de busca do tema.
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("devenv_yank", {}),
+  callback = function() vim.hl.hl_op({ timeout = 250 }) end,
+})
 
 -- Busca: sem maiúscula ignora maiúsculas; com uma, respeita.
 o.ignorecase = true

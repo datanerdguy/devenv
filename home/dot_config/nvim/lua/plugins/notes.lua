@@ -24,7 +24,7 @@ local function float(path, line)
   })
   if line then vim.api.nvim_win_set_cursor(0, { line, 0 }) end
   vim.keymap.set("n", "q", "<cmd>update | close<cr>", {
-    buffer = true,
+    buf = 0,
     desc = "[Notas] Salvar e fechar",
   })
 end

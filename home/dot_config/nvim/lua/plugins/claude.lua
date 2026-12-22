@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("FileType", {
       "n",
       "<leader>as",
       "<cmd>ClaudeCodeTreeAdd<cr>",
-      { buffer = ev.buf, desc = "[Claude] Mandar o arquivo" }
+      { buf = ev.buf, desc = "[Claude] Mandar o arquivo" }
     )
   end,
 })

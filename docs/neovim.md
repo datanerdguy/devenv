@@ -1,6 +1,6 @@
 # Neovim
 
-O Neovim é o nightly 0.13, instalado pelo `bob` (grupo `editor`). A config fica em `home/dot_config/nvim/`.
+O Neovim é o nightly (0.14-dev), instalado pelo `bob` (grupo `editor`). A config fica em `home/dot_config/nvim/`.
 
 A regra é usar o que é nativo do Neovim primeiro; plugin só entra quando o nativo não cobre: os temas, a busca
 (fzf-lua, o mesmo fzf do shell), o explorer (oil), a config dos LSPs (nvim-lspconfig, lazydev e SchemaStore), os erros na tela
@@ -15,7 +15,7 @@ home/dot_config/nvim/
   lua/config/           o que é nativo, sem plugin
     options.lua         líder (Espaço), números das linhas, linha na coluna 80, indentação, clipboard, busca, menu da linha de comando
     cursor.lua          cursor em bloco, com a cor do modo igual à do fish
-    keymaps.lua         atalhos sem plugin (jk, <leader>w, <leader>R)
+    keymaps.lua         atalhos sem plugin (jk, <leader>w, <leader>R, Esc limpa os multicursores)
     navigation.lua      Ctrl+j/k/l/; entre janelas do Neovim e painéis do tmux
     watch.lua           segue um arquivo que o `theme` regrava (usado pelo cursor e pelo tema)
     lsp_without.lua     tira de um servidor LSP os avisos que outro já dá (usado pelo ruff e pelo ty)
@@ -70,7 +70,9 @@ O `<leader>` é o **Espaço**.
 | `<leader>E` | Explorer na raiz do projeto |
 | `jk` | Sai do modo de inserção, como o `Esc` |
 | `<leader>w` | Salva o arquivo (e formata) |
-| `y` / `d` / `p` | Usam o clipboard do sistema (o mesmo do navegador) |
+| `Q` / `zq*` | Põe ou tira um cursor / um cursor em cada ocorrência da palavra (`:help multicursor`) |
+| `Esc` (no modo normal) | Limpa os multicursores; `gQ` traz de volta |
+| `y` / `d` / `p` | Usam o clipboard do sistema (o mesmo do navegador). O trecho copiado com `y` acende por um instante |
 | `<leader>R` | Salva tudo e reinicia o Neovim, que lê a config de novo e volta com os mesmos arquivos |
 | `Ctrl-j/k/l/;` | Janela à esquerda, abaixo, acima, à direita (as teclas do niri, com Ctrl). Na borda, segue para o painel do tmux ([tmux.md](tmux.md#neovim)) |
 
@@ -163,6 +165,9 @@ O gerenciador é o nativo, `vim.pack`. Na primeira vez, ele baixa os plugins soz
 | --- | --- |
 | `:packupdate` | Mostra as atualizações; `:write` confirma, `:quit` descarta. Depois, commit do `nvim-pack-lock.json` |
 | `:packdel <nome>` | Apaga um plugin que saiu da config |
+
+Função que o Neovim renomeou e um plugin ainda chama pelo nome antigo aparece em `:checkhealth vim.deprecated`. As
+`vim.uri_*` (lazydev, oil, claudecode) já apontam para as novas no `init.lua`, até os plugins trocarem.
 
 ## LSP
 

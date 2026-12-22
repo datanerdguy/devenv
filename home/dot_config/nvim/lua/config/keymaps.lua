@@ -5,6 +5,16 @@ local map = vim.keymap.set
 map("i", "jk", "<Esc>", { desc = "[Geral] Sair do modo de inserção" })
 map("n", "<leader>w", "<cmd>write<cr>", { desc = "[Geral] Salvar o arquivo" })
 
+-- Limpa os multicursores (Q, zq). O padrão é o Ctrl-l, que aqui anda entre as
+-- janelas (config/navigation.lua). gQ traz os cursores de volta.
+local cursors = vim.api.nvim_create_namespace("nvim.multicursor")
+map(
+  "n",
+  "<Esc>",
+  function() vim.api.nvim_buf_clear_namespace(0, cursors, 0, -1) end,
+  { desc = "[Geral] Limpar os multicursores" }
+)
+
 -- Salva tudo e reinicia: a config é relida e as janelas voltam como estavam.
 map(
   "n",
