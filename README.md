@@ -24,8 +24,7 @@ chave age do Bitwarden (se o `rbw` estiver logado), aplica as configs e roda o `
 | `just clean` | Remove o que não está nos grupos, depois de mostrar e pedir confirmação |
 | `just noctalia-diff` | Mostra os ajustes feitos pela tela do Noctalia, para trazer ao repo |
 | `just diff` | Mostra o que mudaria nas configs e o que está instalado fora dos grupos |
-| `just lint` | shellcheck, actionlint, o estilo do Lua e dos scripts, os grupos do metapac, o mapa do teclado e, se instalados, o niri, as paletas, o tmux e o Neovim (o mesmo do CI) |
-| `just keyboard` | Regenera as imagens das camadas depois de salvar no Vial ([keyboard/](keyboard/README.md)) |
+| `just lint` | shellcheck, actionlint, o estilo do Lua e dos scripts, os grupos do metapac e, se instalados, o niri, as paletas, o tmux e o Neovim (o mesmo do CI) |
 | `just commit` | Commit guiado no padrão Conventional Commits |
 | `just promote` | Leva a `main` até a `dev` do GitHub (só avança, nunca apaga) |
 
@@ -38,10 +37,9 @@ packages/         metapac: config.toml (grupos de cada máquina) e groups/ (o to
 bootstrap.sh      máquina nova
 justfile          comandos do dia a dia
 tests/            smoke.sh: o que o bootstrap deve deixar pronto (roda no CI)
-.github/          CI e modelo de PR
+.github/          CI
 themes/            gerador das paletas dos temas (generate.py)
 wallpapers/       papéis de parede (ligada em ~/Pictures/Wallpapers)
-templates/          configs para copiar num projeto novo (pyproject.toml, .golangci.yml...), veja templates/README.md
 keyboard/         Corne (Vial), a fonte é corne/corne.vil
 agents/           Claude Code: regras globais, settings, statusline, MCP
 docs/             workflow.md, agents.md, shell.md, tmux.md, neovim.md, desktop.md, themes.md e data.md

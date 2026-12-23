@@ -26,7 +26,7 @@ diff:
     chezmoi diff
     metapac unmanaged
 
-# Lint: scripts, workflows, grupos do metapac, mapa do teclado e, se instalados, niri, paletas, tmux e Neovim (o mesmo do CI)
+# Lint: scripts, workflows, grupos do metapac e, se instalados, niri, paletas, tmux e Neovim (o mesmo do CI)
 lint:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -36,7 +36,6 @@ lint:
     if command -v shfmt >/dev/null; then shfmt -d bootstrap.sh tests/*.sh packages/*.sh agents/*.sh home/dot_local/bin/*; fi
     python3 packages/check.py
     actionlint .github/workflows/*.yml
-    python3 keyboard/render.py --check
     # niri, paletas, tmux e Neovim só na máquina que tem cada um; no CI, quem confere é o smoke do CI completo.
     # O niri escreve o log mesmo quando passa: só mostra se falhar (rodando de novo).
     niri_config=home/dot_config/niri/config.kdl
@@ -49,10 +48,6 @@ lint:
 # Ajustes feitos pela tela do Noctalia (Alt+Shift+,): o que quiser manter, copie para home/dot_config/noctalia/config.toml
 noctalia-diff:
     @cat ~/.local/state/noctalia/settings.toml 2>/dev/null || echo "Nenhum ajuste feito pela tela do Noctalia."
-
-# Regenera as imagens das camadas e o keyboard/README.md depois de salvar o .vil no Vial
-keyboard:
-    python3 keyboard/render.py
 
 # Commit guiado no padrão Conventional Commits
 commit:

@@ -25,7 +25,7 @@ pelo metapac (`packages/`). Comece pelo [README](README.md); o porquê de cada �
 ## Checagens
 
 - `just lint` (também no hook de commit e no CI): shellcheck, stylua e shfmt, os grupos do metapac
-  (`packages/check.py`), workflows, o mapa do teclado e, se instalados, niri, paletas, tmux e Neovim
+  (`packages/check.py`), workflows e, se instalados, niri, paletas, tmux e Neovim
   (`tests/check-nvim.sh`: sem aviso ao abrir, LSPs instalados, parsers do treesitter e lua_ls sem aviso).
 - `tests/smoke.sh` (no CI, numa máquina nova): o bootstrap deixa tudo pronto, e nenhum programa escreve no repo
   pelos links do chezmoi. Se um programa acrescenta uma linha na config dele, a linha já precisa estar no repo.
@@ -58,5 +58,4 @@ pelo metapac (`packages/`). Comece pelo [README](README.md); o porquê de cada �
 | Teclado | `keyboard/` (`corne/corne.vil` é a fonte) | [keyboard/README.md](keyboard/README.md), [docs/desktop.md](docs/desktop.md) |
 | Agentes e git | `agents/`, `home/dot_claude/`, `home/dot_config/git/` | [docs/agents.md](docs/agents.md) |
 | Dados e containers | `packages/groups/data.toml`, `packages/groups/containers.toml` | [docs/data.md](docs/data.md) |
-| Modelos de projeto | `templates/` | [templates/README.md](templates/README.md) |
 | CI | `.github/workflows/` | [docs/workflow.md](docs/workflow.md) |

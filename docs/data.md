@@ -36,9 +36,7 @@ acorda quando alguém usa), e o fish aponta o `DOCKER_HOST` para ele.
 
 ## Python
 
-Nada global: cada projeto tem as bibliotecas dele, pelo `uv`. O modelo `templates/python-data/`
-([templates/README.md](../templates/README.md)) traz polars, duckdb e pyarrow, com marimo, ruff e ty para
-desenvolver.
+Nada global: cada projeto tem as bibliotecas dele, pelo `uv`.
 
 | Notebook | Quando |
 | --- | --- |

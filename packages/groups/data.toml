@@ -1,5 +1,5 @@
 # Dados no terminal: olhar arquivos, escrever SQL e falar com bancos. Os bancos em si rodam em container, por
-# projeto (grupo containers), e as bibliotecas Python ficam em cada projeto (templates/python-data/).
+# projeto (grupo containers), e as bibliotecas Python ficam em cada projeto.
 
 [arch]
 packages = [
