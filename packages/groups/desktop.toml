@@ -19,4 +19,5 @@ packages = [
   "wl-clipboard", # wl-copy e wl-paste: o clipboard do Wayland (satty e scripts)
   "slurp", # seleção de área para o satty
   "wayscriber-bin", # desenhar na tela (Alt+Shift+D)
+  "xournalpp", # anotar PDF e escrever à mão com a mesa Wacom
 ]

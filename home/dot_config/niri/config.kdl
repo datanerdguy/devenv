@@ -23,21 +23,26 @@ input {
         natural-scroll
     }
 
+    // Mesa Wacom: a caneta anda só no monitor externo. Sem ele ligado, usa a tela do notebook.
+    tablet {
+        map-to-output "PNP(AOC) CQ32G4 1P0QAXA000203"
+    }
+
     focus-follows-mouse
     // Alt+N na área em que você já está volta para a anterior.
     workspace-auto-back-and-forth
 }
 
 // Monitores pelo modelo (`niri msg outputs` mostra os nomes); o que não estiver ligado é ignorado.
-output "LG Electronics LG ULTRAWIDE 0x01010101" {
-    mode "2560x1080@60.000"
+output "PNP(AOC) CQ32G4 1P0QAXA000203" {
+    mode "2560x1440@60.000"
     position x=0 y=0
     focus-at-startup
 }
 
-// Notebook embaixo do ultrawide, centralizado: (2560 - 1366) / 2 = 597.
+// Notebook embaixo do AOC, centralizado: (2560 - 1366) / 2 = 597.
 output "AU Optronics 0x71EC Unknown" {
-    position x=597 y=1080
+    position x=597 y=1440
 }
 
 layout {

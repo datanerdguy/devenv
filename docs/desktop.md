@@ -17,6 +17,11 @@ O `just lint` roda o `niri validate`.
 
 - **Monitores:** cada monitor é reconhecido pelo modelo (`niri msg outputs` mostra os nomes). Um monitor novo é só
   mais um bloco `output` no `config.kdl`. Com a tampa fechada, o niri apaga a tela do notebook sozinho.
+- **Mesa Wacom (Intuos Draw, CTL-490):** a caneta anda só no monitor externo, o AOC (`map-to-output` no
+  `config.kdl`); sem ele ligado, usa a tela do notebook. O driver já vem no kernel. Se a caneta perder a pressão depois de atualizar o
+  kernel, reinicie: sem o módulo `wacom`, a mesa vira um mouse comum (`lsmod | rg wacom` confere).
+- **Anotar PDF:** o Xournal++ (`xournalpp arquivo.pdf`) escreve à mão por cima do PDF. Ele salva em `.xopp` e exporta
+  para PDF; o original não muda.
 - **Noctalia:** o que você muda pela tela de ajustes (`Alt+Shift+,`) vai para `~/.local/state/noctalia/settings.toml`,
   por cima do repo. `just noctalia-diff` mostra esses ajustes; o que quiser manter, copie para o `config.toml`.
 
