@@ -10,6 +10,7 @@ O compositor é o **niri**: as janelas ficam em colunas que rolam na horizontal.
 | `home/dot_config/niri/config.kdl` (entrada, monitores, visual) | `~/.config/niri/config.kdl` (link) |
 | `home/dot_config/niri/binds.kdl` (atalhos) | `~/.config/niri/binds.kdl` (link) |
 | `home/dot_config/niri/rules.kdl` (regras de janela) | `~/.config/niri/rules.kdl` (link) |
+| `home/dot_config/xournalpp/toolbar.ini` (barra e caixa da caneta) | `~/.config/xournalpp/toolbar.ini` (link) |
 | `home/dot_config/noctalia/config.toml` | `~/.config/noctalia/config.toml` (link) |
 
 Os pacotes ficam nos grupos `desktop` e `keyboard`. Editar e salvar já vale, porque o niri recarrega sozinho.
@@ -17,11 +18,19 @@ O `just lint` roda o `niri validate`.
 
 - **Monitores:** cada monitor é reconhecido pelo modelo (`niri msg outputs` mostra os nomes). Um monitor novo é só
   mais um bloco `output` no `config.kdl`. Com a tampa fechada, o niri apaga a tela do notebook sozinho.
-- **Mesa Wacom (Intuos Draw, CTL-490):** a caneta anda só no monitor externo, o AOC (`map-to-output` no
-  `config.kdl`); sem ele ligado, usa a tela do notebook. O driver já vem no kernel. Se a caneta perder a pressão depois de atualizar o
-  kernel, reinicie: sem o módulo `wacom`, a mesa vira um mouse comum (`lsmod | rg wacom` confere).
-- **Anotar PDF:** o Xournal++ (`xournalpp arquivo.pdf`) escreve à mão por cima do PDF. Ele salva em `.xopp` e exporta
-  para PDF; o original não muda.
+- **Mesa Wacom (Intuos Draw, CTL-490):** a caneta anda só na janela em foco (`map-to-focused-window`) do
+  monitor externo, o AOC (`map-to-output`); para trocar de janela, use o mouse ou o teclado. A proporção é mantida:
+  numa janela de meia tela, só a parte esquerda da mesa vale; com a coluna maximizada (`Alt+Shift+f`), quase toda.
+  Sem o AOC ligado, usa a tela do notebook. O driver já vem no kernel. Se a caneta perder a
+  pressão depois de atualizar o kernel, reinicie: sem o módulo `wacom`, a mesa vira um mouse comum (`lsmod | rg wacom` confere).
+- **Anotar PDF e EPUB:** `anotar livro.pdf` (ou `.epub`) abre o livro no Xournal++ para escrever à mão por cima. O
+  EPUB vira `livro (epub).pdf`, ao lado do original, com margem para notas (PyMuPDF pelo `uv`). `Ctrl+S` salva em
+  `.xopp`, na mesma pasta e com o mesmo nome, e o `anotar` reabre dali; o original não muda.
+- **Botões da caneta no Xournal++:** um arrasta a página (segure e arraste); o outro abre a caixa com página anterior e
+  próxima, zoom, lápis, cores e espessura. A caixa e a barra "Leitura" ficam em `home/dot_config/xournalpp/toolbar.ini`.
+  O `settings.xml` fica fora do repo, porque o programa o regrava. Numa máquina nova, em Editar → Preferências, ligue
+  os botões da caneta a "Mão" e "Caixa de ferramentas flutuante", e escolha a barra em Ver → Barras de ferramentas.
+  O niri ignora os 4 botões da mesa.
 - **Noctalia:** o que você muda pela tela de ajustes (`Alt+Shift+,`) vai para `~/.local/state/noctalia/settings.toml`,
   por cima do repo. `just noctalia-diff` mostra esses ajustes; o que quiser manter, copie para o `config.toml`.
 

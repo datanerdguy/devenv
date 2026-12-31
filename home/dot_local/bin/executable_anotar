@@ -1,0 +1,40 @@
+#!/bin/sh
+# Abre um PDF ou EPUB no Xournal++ para anotar com a caneta: anotar livro.epub
+# O Xournal++ não lê EPUB: o livro vira "livro (epub).pdf", ao lado do original, uma vez só.
+# Se já houver anotações salvas (.xopp com o mesmo nome), abre elas.
+set -eu
+
+if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+  echo "uso: anotar arquivo.pdf|arquivo.epub|arquivo.xopp" >&2
+  exit 1
+fi
+file="$(realpath -- "$1")"
+
+case "$file" in
+  *.[eE][pP][uU][bB])
+    pdf="${file%.*} (epub).pdf"
+    if [ ! -s "$pdf" ]; then
+      echo "Convertendo o EPUB para PDF..."
+      tmp="$(mktemp -- "$(dirname -- "$file")/.anotar-XXXXXX")"
+      trap 'rm -f -- "$tmp"' EXIT
+      # Página A5 com letra 11, mais uma margem branca à direita para notas. O índice do livro vai junto.
+      uv run --quiet --no-project --with 'pymupdf==1.26.7' python -I -c '
+import sys, pymupdf
+pymupdf.TOOLS.mupdf_display_errors(False)  # CSS torto de editora não impede a conversão
+book = pymupdf.open(sys.argv[1], filetype="epub")
+book.layout(width=420, height=595, fontsize=11)
+pdf = pymupdf.open("pdf", book.convert_to_pdf())
+for page in pdf:
+    page.set_mediabox(pymupdf.Rect(0, 0, 570, 595))
+pdf.set_toc(book.get_toc())
+pdf.save(sys.argv[2], garbage=3, deflate=True)
+' "$file" "$tmp"
+      mv -- "$tmp" "$pdf"
+      trap - EXIT
+    fi
+    file="$pdf"
+    ;;
+esac
+
+if [ -f "${file%.*}.xopp" ]; then file="${file%.*}.xopp"; fi
+exec xournalpp "$file"

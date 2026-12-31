@@ -23,8 +23,9 @@ input {
         natural-scroll
     }
 
-    // Mesa Wacom: a caneta anda só no monitor externo. Sem ele ligado, usa a tela do notebook.
+    // Mesa Wacom: a caneta anda só na janela em foco do monitor externo. Sem ele ligado, na da tela do notebook.
     tablet {
+        map-to-focused-window
         map-to-output "PNP(AOC) CQ32G4 1P0QAXA000203"
     }
 
